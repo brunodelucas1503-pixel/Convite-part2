@@ -1,0 +1,391 @@
+/* ════════════════════════════════════
+   RESET
+════════════════════════════════════ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ════════════════════════════════════
+   PAGE BACKGROUND
+════════════════════════════════════ */
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #1a1a14;
+    background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(184, 150, 46, 0.08) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(74, 124, 89, 0.10) 0%, transparent 55%);
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* ════════════════════════════════════
+   CARD
+════════════════════════════════════ */
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    background: #faf8f2;
+    /* visible: cursive names (Carol, Juliano) won't be clipped at edges */
+    overflow: visible;
+    animation: riseIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(48px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ── gold border lines ── */
+.card::before,
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.card::before {
+    border: 1.5px solid rgba(184, 150, 46, 0.45);
+}
+
+.card::after {
+    inset: 18px;
+    border: 0.5px solid rgba(184, 150, 46, 0.22);
+}
+
+/* ════════════════════════════════════
+   FLORAL CORNERS  (from original PNG)
+   Technique: each corner div shows
+   a cropped portion of the image.
+════════════════════════════════════ */
+
+/* ── top-right flower cluster ── */
+.floral-tr {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 260px;
+    height: 220px;
+    background-image: url('convite-original.png');
+    background-size: 520px auto;
+    background-position: right top;
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 100% 0%, black 35%, transparent 72%);
+    mask-image: radial-gradient(ellipse 80% 80% at 100% 0%, black 35%, transparent 72%);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.92;
+}
+
+/* ── top-left leaf sprigs ── */
+.floral-tl {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 200px;
+    background-image: url('convite-original.png');
+    background-size: 520px auto;
+    background-position: left top;
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 0% 0%, black 30%, transparent 68%);
+    mask-image: radial-gradient(ellipse 80% 80% at 0% 0%, black 30%, transparent 68%);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.75;
+}
+
+/* ── bottom-right leaves ── */
+.floral-br {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 200px;
+    height: 180px;
+    background-image: url('convite-original.png');
+    background-size: 520px auto;
+    background-position: right bottom;
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 100% 100%, black 25%, transparent 65%);
+    mask-image: radial-gradient(ellipse 80% 80% at 100% 100%, black 25%, transparent 65%);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.55;
+}
+
+/* ── bottom-left leaves ── */
+.floral-bl {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 180px;
+    height: 160px;
+    background-image: url('convite-original.png');
+    background-size: 520px auto;
+    background-position: left bottom;
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 0% 100%, black 25%, transparent 65%);
+    mask-image: radial-gradient(ellipse 80% 80% at 0% 100%, black 25%, transparent 65%);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.45;
+}
+
+/* ════════════════════════════════════
+   CONTENT
+════════════════════════════════════ */
+.content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 72px 56px 64px;
+}
+
+/* ── pre-title ── */
+.pre-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    color: #7a9c6a;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s ease forwards;
+}
+
+/* ── names ── */
+.names-block {
+    opacity: 0;
+    animation: fadeUp 1s 0.65s ease forwards;
+    /* generous padding so cursive ascenders/descenders never clip */
+    padding: 10px 24px;
+    overflow: visible;
+}
+
+.name-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3rem, 10vw, 4.2rem);
+    /* taller line-height gives cursive letters room to breathe */
+    line-height: 1.35;
+    /* solid colour avoids background-clip pixel clipping at edges */
+    color: #b8962e;
+    text-shadow: 0 1px 8px rgba(184, 150, 46, 0.25);
+    display: block;
+    overflow: visible;
+}
+
+.ampersand {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    color: #c9a43c;
+    line-height: 1.2;
+    margin: 0;
+    overflow: visible;
+}
+
+/* ── ornamental rule ── */
+.ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0 22px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s ease forwards;
+}
+
+.ornament::before,
+.ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #b8962e60, #b8962e, #b8962e60, transparent);
+}
+
+.ornament-diamond {
+    width: 6px;
+    height: 6px;
+    background: #b8962e;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+/* ── body text ── */
+.body-block {
+    opacity: 0;
+    animation: fadeUp 0.9s 1.1s ease forwards;
+}
+
+.anuncio {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #3a3a35;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.anuncio-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: #5a5a50;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.descricao {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #3a3a35;
+    line-height: 1.55;
+    letter-spacing: 0.03em;
+    margin-bottom: 16px;
+}
+
+.convite-texto {
+    font-size: 0.95rem;
+    font-style: italic;
+    font-weight: 300;
+    color: #6a6a5e;
+    line-height: 1.7;
+    margin-bottom: 26px;
+}
+
+/* ── event details ── */
+.event-block {
+    opacity: 0;
+    animation: fadeUp 0.9s 1.3s ease forwards;
+}
+
+.event-detail {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    color: #4a4a3e;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.event-date-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: #3a3a35;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.event-venue {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: #5a7a4e;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    padding: 6px 16px;
+    border: 1px solid rgba(90, 122, 78, 0.35);
+}
+
+/* ── location button ── */
+.btn-block {
+    opacity: 0;
+    animation: fadeUp 0.9s 1.5s ease forwards;
+}
+
+.location-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #3d6e4a 0%, #4a8559 50%, #3d6e4a 100%);
+    background-size: 200% auto;
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 36px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.location-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.location-btn:hover::before {
+    transform: translateX(100%);
+}
+
+.location-btn:hover {
+    background: linear-gradient(135deg, #2f5438 0%, #3d6e4a 50%, #2f5438 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(61, 110, 74, 0.45);
+    letter-spacing: 0.24em;
+}
+
+.location-btn:active {
+    transform: translateY(0);
+}
+
+.pin-icon {
+    width: 18px;
+    height: 18px;
+    fill: #fff;
+    flex-shrink: 0;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ── animations ── */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.18); }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── responsive ── */
+@media (max-width: 480px) {
+    .content {
+        padding: 64px 36px 56px;
+    }
+
+    .name-script {
+        font-size: 3rem;
+    }
+}
